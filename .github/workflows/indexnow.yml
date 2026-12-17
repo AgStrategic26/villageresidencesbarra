@@ -1,0 +1,23 @@
+name: Avisar buscadores (IndexNow)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar URLs do sitemap (só com domínio próprio)
+        run: |
+          [ -f CNAME ] || { echo "Sem domínio próprio ainda."; exit 0; }
+          sleep 120
+          python3 - <<'PY'
+          import json,re,urllib.request
+          h=open("CNAME").read().strip(); k=open("indexnow.key").read().strip()
+          u=re.findall(r"<loc>(.*?)</loc>",open("sitemap.xml").read())
+          r=urllib.request.Request("https://api.indexnow.org/indexnow",json.dumps({"host":h,"key":k,"urlList":u}).encode(),{"Content-Type":"application/json"})
+          print(urllib.request.urlopen(r).status)
+          PY
