@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /dossie-village-residences.pdf
+Disallow: /apresentacao-village-residences.pdf
 
 User-agent: GPTBot
 Allow: /
