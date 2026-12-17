@@ -2,7 +2,7 @@
 """Gera o site. Ao registrar o domínio: troque SITE, preencha DOMINIO e rode python3 build.py"""
 import json, os, secrets, re
 from conteudo import POSTS
-DOMINIO = ""            # ex.: villageresidencesbarra.com.br  (gera o CNAME)
+DOMINIO = "villageresidencesbarra.com.br"
 SITE    = "https://"+DOMINIO if DOMINIO else "https://agstrategic26.github.io/villageresidencesbarra"
 GA4     = ""            # ID do Google Analytics desta propriedade (G-XXXXXXX)
 CRECI   = ""            # CRECI do Felipe Farias

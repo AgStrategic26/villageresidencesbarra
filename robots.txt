@@ -26,4 +26,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://agstrategic26.github.io/villageresidencesbarra/sitemap.xml
+Sitemap: https://villageresidencesbarra.com.br/sitemap.xml
