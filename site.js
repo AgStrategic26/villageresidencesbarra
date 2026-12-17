@@ -1,8 +1,9 @@
-var WA="5521983050228",EMAIL="seuaperio@gmail.com",PREVIA=window.PREVIA||false,RAIZ=(document.currentScript.getAttribute("src")||"").replace("site.js","");
+var WA="5521983050228",EMAIL="seuaperio@gmail.com",PREVIA=window.PREVIA||false,RAIZ=(document.currentScript.getAttribute("src")||"").replace(/site\.js.*/,"");
 function ev(n,p){try{if(window.gtag)gtag("event",n,p||{})}catch(e){}}
 document.querySelectorAll(".js-wa").forEach(function(a){a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Olá, Felipe! Quero receber as informações do Village Residences, o residencial ao lado do VillageMall.");a.addEventListener("click",function(){ev("whatsapp_click",{pagina:location.pathname})})});
 var B=document.querySelectorAll(".escala button");B.forEach(function(b){b.addEventListener("click",function(){B.forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.getElementById("esc-t").textContent=b.dataset.t;document.getElementById("esc-b").textContent="Quero receber a planta de "+b.dataset.p.split(",")[0];document.getElementById("planta").value=b.dataset.p;ev("escolheu_planta",{planta:b.dataset.p})})});
 var eb=document.getElementById("esc-b");if(eb)eb.addEventListener("click",function(){document.getElementById("planta").value=document.querySelector(".escala [aria-pressed=true]").dataset.p});
+document.querySelectorAll(".pt").forEach(function(x){x.addEventListener("click",function(){document.querySelectorAll(".pt").forEach(function(y){y.setAttribute("aria-pressed",y===x)});var v=document.querySelector(".vt");v.querySelector("h3").textContent=x.dataset.t;v.querySelector("p").textContent=x.dataset.d;ev("explorou_projeto",{ponto:x.dataset.t})})});
 var F=document.getElementById("lead");if(F)F.addEventListener("submit",function(e){e.preventDefault();var m=F.querySelector(".msg"),b=F.querySelector("button"),d=Object.fromEntries(new FormData(F)),n=d.whatsapp.replace(/\D/g,"");
 if(d._honey)return;if(n.length<10){m.textContent="Confira o WhatsApp: faltam números. Use o DDD.";document.getElementById("whatsapp").focus();return}
 if(PREVIA){m.textContent="Esta é a prévia: o envio e a apresentação funcionam no site publicado.";return}
