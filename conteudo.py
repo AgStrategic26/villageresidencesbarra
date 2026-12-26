@@ -12,6 +12,28 @@ PEN=L("https://www.infomoney.com.br/?p=3006620","InfoMoney, conteúdo patrocinad
 def tab(h,rows): return '<div class="rol"><table><thead><tr>'+"".join(f"<th>{x}</th>" for x in h)+"</tr></thead><tbody>"+"".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in rows)+"</tbody></table></div>"
 
 POSTS=[
+dict(slug="villagemall-guia-do-shopping",img="villagemall-entrada",alt="Entrada do VillageMall na Avenida das Américas, Barra da Tijuca",
+t="VillageMall: guia do shopping da Barra da Tijuca",
+d="Lojas, restaurantes, teatro, cinema e endereço do VillageMall, o shopping de alto padrão da Multiplan na Avenida das Américas.",
+c=lambda R:f'''<p class="lead">O VillageMall é o shopping de alto padrão da Multiplan na Barra da Tijuca. Fica na Avenida das Américas, 3900, e foi inaugurado em 4 de dezembro de 2012. Reunimos aqui o essencial para quem vai visitar ou pensa em morar perto.</p>
+<h2>Os números do shopping</h2>{tab(["Item","Dado"],[["Lojas","144, com marcas brasileiras e internacionais"],["Gastronomia","Mais de 20 operações"],["Teatro Multiplan","1.060 lugares"],["Área de lojas","28.617 m²"],["Visitas em 2025","Cerca de 3 milhões"],["Vendas em 2025","R$ 1,19 bilhão"]])}
+<h2>Teatro e cinema</h2><p>O Teatro Multiplan recebe musicais, shows e comédia. O cinema é um Cinemark Prime, com salas VIP.</p>
+<h2>Restaurantes</h2><p>São mais de 20 operações de gastronomia, com uma área de restaurantes e terraço voltado para a Lagoa da Tijuca.</p>
+<h2>A arquitetura</h2><p>O projeto tem cerca de 8 mil m² de vidro em claraboias e átrios, que deixam a luz natural entrar. No centro fica o lago de carpas com a escada curva de madeira. O prédio recebeu o VIII Grande Prêmio de Arquitetura Corporativa.</p>
+<h2>O que vem por aí</h2><p>A Multiplan estuda a segunda expansão do VillageMall, com mais de 3 mil m² de lojas, restaurantes e áreas de convivência. Ao lado, no terreno do antigo Walmart, vai nascer o <a href="{R}">Village Residences</a>, o residencial da Multiplan, com lançamento previsto para o primeiro semestre de 2027.</p>
+<p>Veja mais fotos e dados na <a href="{R}villagemall/">página do shopping</a>.</p>''',f=[VLM,DIARIO]),
+
+dict(slug="residenciais-multiplan-barra-da-tijuca",img="villagemall-terreno-aerea",alt="Vista aérea da Barra da Tijuca, com o VillageMall e a Lagoa da Tijuca",
+t="Residenciais da Multiplan na Barra da Tijuca: o que a empresa já construiu",
+d="Barra Golden Green, Península Green e Royal Green Península: os residenciais que a Multiplan entregou na Barra antes do Village Residences.",
+c=lambda R:f'''<p class="lead">A Multiplan é conhecida pelos shoppings, mas também construiu alguns dos condomínios mais conhecidos da Barra da Tijuca. O Village Residences, ao lado do VillageMall, é o próximo da lista.</p>
+<h2>Barra Golden Green</h2><p>Fica na orla e foi entregue entre 1994 e 2003. São 14 prédios em 137 mil m², com jardins de Burle Marx e campo de golfe iluminado. As construções ocupam só 6,5% do terreno, o que explica a sensação de parque.</p>
+<h2>Península Green</h2><p>São quatro edifícios na Península, o bairro planejado à beira da Lagoa da Tijuca.</p>
+<h2>Royal Green Península</h2><p>Também na Península, tem dois edifícios entregues em 2009. Somado ao Península Green, chega a quase 400 apartamentos.</p>
+{tab(["Residencial","Onde","Entrega","Tamanho"],[["Barra Golden Green","Orla","1994 a 2003","14 prédios"],["Península Green","Península","—","4 edifícios"],["Royal Green Península","Península","2009","2 edifícios"],["Village Residences","Ao lado do VillageMall","Lançamento previsto em 2027","8 torres, 360 apartamentos"]])}
+<h2>O que o Village Residences tem de diferente</h2><p>Fica colado a um shopping da própria Multiplan, o VillageMall. O terreno de cerca de 36 mil m² fica entre o VillageMall e a Lagoa da Tijuca, e o projeto prevê apartamentos de 3 e 4 quartos, de 120 a 200 m².</p>
+<p>Acompanhe o <a href="{R}#andamento">andamento do projeto</a> ou leia <a href="{R}blog/residencial-multiplan-villagemall-o-que-se-sabe/">tudo o que se sabe sobre o residencial</a>.</p>''',f=[GG,ADEMI,DIARIO]),
+
 dict(slug="residencial-multiplan-villagemall-o-que-se-sabe",img="village-residences-perspectiva",alt="Perspectiva preliminar do residencial ao lado do VillageMall",
 t="Residencial da Multiplan ao lado do VillageMall: tudo o que se sabe",
 d="Torres, plantas, datas e o que ainda falta divulgar sobre o Village Residences, o residencial da Multiplan na Barra da Tijuca.",
