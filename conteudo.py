@@ -12,7 +12,7 @@ PEN=L("https://www.infomoney.com.br/?p=3006620","InfoMoney, conteúdo patrocinad
 def tab(h,rows): return '<div class="rol"><table><thead><tr>'+"".join(f"<th>{x}</th>" for x in h)+"</tr></thead><tbody>"+"".join("<tr>"+"".join(f"<td>{c}</td>" for c in r)+"</tr>" for r in rows)+"</tbody></table></div>"
 
 POSTS=[
-dict(slug="villagemall-guia-do-shopping",img="villagemall-entrada",alt="Entrada do VillageMall na Avenida das Américas, Barra da Tijuca",
+dict(slug="villagemall-guia-do-shopping",dt="2026-12-26",dtx="26 de dezembro de 2026",img="villagemall-entrada",alt="Entrada do VillageMall na Avenida das Américas, Barra da Tijuca",
 t="VillageMall: guia do shopping da Barra da Tijuca",
 d="Lojas, restaurantes, teatro, cinema e endereço do VillageMall, o shopping de alto padrão da Multiplan na Avenida das Américas.",
 c=lambda R:f'''<p class="lead">O VillageMall é o shopping de alto padrão da Multiplan na Barra da Tijuca. Fica na Avenida das Américas, 3900, e foi inaugurado em 4 de dezembro de 2012. Reunimos aqui o essencial para quem vai visitar ou pensa em morar perto.</p>
@@ -23,7 +23,7 @@ c=lambda R:f'''<p class="lead">O VillageMall é o shopping de alto padrão da Mu
 <h2>O que vem por aí</h2><p>A Multiplan estuda a segunda expansão do VillageMall, com mais de 3 mil m² de lojas, restaurantes e áreas de convivência. Ao lado, no terreno do antigo Walmart, vai nascer o <a href="{R}">Village Residences</a>, o residencial da Multiplan, com lançamento previsto para o primeiro semestre de 2027.</p>
 <p>Veja mais fotos e dados na <a href="{R}villagemall/">página do shopping</a>.</p>''',f=[VLM,DIARIO]),
 
-dict(slug="residenciais-multiplan-barra-da-tijuca",img="villagemall-terreno-aerea",alt="Vista aérea da Barra da Tijuca, com o VillageMall e a Lagoa da Tijuca",
+dict(slug="residenciais-multiplan-barra-da-tijuca",dt="2026-12-26",dtx="26 de dezembro de 2026",img="villagemall-terreno-aerea",alt="Vista aérea da Barra da Tijuca, com o VillageMall e a Lagoa da Tijuca",
 t="Residenciais da Multiplan na Barra da Tijuca: o que a empresa já construiu",
 d="Barra Golden Green, Península Green e Royal Green Península: os residenciais que a Multiplan entregou na Barra antes do Village Residences.",
 c=lambda R:f'''<p class="lead">A Multiplan é conhecida pelos shoppings, mas também construiu alguns dos condomínios mais conhecidos da Barra da Tijuca. O Village Residences, ao lado do VillageMall, é o próximo da lista.</p>
