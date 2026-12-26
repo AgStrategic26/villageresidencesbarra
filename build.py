@@ -7,7 +7,7 @@ SITE    = "https://"+DOMINIO if DOMINIO else "https://agstrategic26.github.io/vi
 GA4     = ""            # ID do Google Analytics desta propriedade (G-XXXXXXX)
 CRECI   = ""            # CRECI do Felipe Farias
 EMAIL, WA = "seuaperio@gmail.com", "5521983050228"
-DATA    = "2026-12-17"
+DATA    = "2026-12-26"
 KEY     = open("indexnow.key").read().strip() if os.path.exists("indexnow.key") else secrets.token_hex(16)
 open("indexnow.key","w").write(KEY)
 
