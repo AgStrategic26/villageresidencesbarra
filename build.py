@@ -4,7 +4,7 @@ import json, os, secrets, re
 from conteudo import POSTS
 DOMINIO = "villageresidencesbarra.com.br"
 SITE    = "https://"+DOMINIO if DOMINIO else "https://agstrategic26.github.io/villageresidencesbarra"
-GA4     = ""            # ID do Google Analytics desta propriedade (G-XXXXXXX)
+GA4     = "G-59WRWGW5TZ" # ID do Google Analytics desta propriedade (G-XXXXXXX)
 CRECI   = ""            # CRECI do Felipe Farias
 EMAIL, WA = "seuaperio@gmail.com", "5521983050228"
 DATA    = "2026-12-26"
@@ -100,7 +100,7 @@ def priv(R): return '''
 <section class="pg"><div class="w"><h1>Política de privacidade</h1></div></section><section class="s"><div class="w txt">
 <h2>Quais dados pedimos</h2><p>Nome, WhatsApp, planta de interesse e objetivo da compra. Também guardamos a origem do acesso, quando o link traz essa informação.</p>
 <h2>Para que usamos</h2><p>Para Felipe Farias entrar em contato sobre este lançamento. Os dados chegam por e-mail, pelo serviço FormSubmit, e não são vendidos.</p>
-<h2>Medição de audiência</h2><p>O site pode usar o Google Analytics para contar visitas e cliques.</p>
+<h2>Medição de audiência</h2><p>O site usa o Google Analytics para contar visitas e cliques, só depois que você aceita o aviso de cookies. Se você recusar, nada é medido.</p>
 <h2>Como pedir a exclusão</h2><p>Escreva para seuaperio@gmail.com e peça para ver, corrigir ou apagar seus dados, como garante a Lei Geral de Proteção de Dados.</p></div></section>'''
 
 PG=[("",home,"Village Residences: apartamentos ao lado do VillageMall, Barra","Residencial da Multiplan ao lado do VillageMall, na Barra da Tijuca: 360 apartamentos de 3 e 4 quartos, de 120 a 200 m². Entre na lista de interesse."),
@@ -137,6 +137,16 @@ ev("generate_lead",{{planta:d.planta,objetivo:d.objetivo,email_ok:ok}});b.disabl
 if(!ios){{var a=document.createElement("a");a.href=pdf;a.download="Apresentacao Village Residences.pdf";document.body.appendChild(a);a.click();a.remove()}}
 setTimeout(function(){{if(cel){{location.href=zap}}else if(!window.open(zap,"_blank")){{location.href=zap}}}},ios?600:1000)}})}});
 '''
+if GA4: JS+='''
+(function(){if(PREVIA)return;var K="village-cookies",c=null;
+function ga(){if(window.gtag)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=GA4ID";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","GA4ID")}
+try{c=localStorage.getItem(K)}catch(e){}
+if(c==="sim"){ga();return}if(c==="nao")return;
+var d=document.createElement("div");d.className="cookies";d.setAttribute("role","dialog");d.setAttribute("aria-label","Aviso de cookies");
+d.innerHTML='<p><b>Usamos cookies</b> para medir as visitas a este site. Você pode aceitar ou recusar. <a href="'+RAIZ+'privacidade/">Privacidade</a></p><div><button class="bt" type="button">Aceitar</button><button class="bt v" type="button">Recusar</button></div>';
+document.body.appendChild(d);var b=d.querySelectorAll("button");
+function fim(v){try{localStorage.setItem(K,v)}catch(e){}d.remove()}
+b[0].onclick=function(){fim("sim");ga()};b[1].onclick=function(){fim("nao")}})();'''.replace("GA4ID",GA4)
 open("site.js","w").write(JS)
 
 def schema(p,t,d):
@@ -148,7 +158,7 @@ def schema(p,t,d):
         if p==f"blog/{x['slug']}/": g+=[{"@type":"BlogPosting","headline":x["t"],"description":x["d"],"image":f"{SITE}/img/{x['img']}.webp","datePublished":x.get("dt","2026-12-17"),"dateModified":x.get("dt","2026-12-17"),"inLanguage":"pt-BR","mainEntityOfPage":f"{SITE}/{p}","author":{"@type":"Organization","name":"Village Residences, site de divulgação"},"publisher":{"@type":"Organization","name":"Village Residences, site de divulgação"}}]
     return json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False)
 import hashlib; VER=hashlib.md5(open("estilo.css","rb").read()+JS.encode()).hexdigest()[:8]
-GTAG=f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4}"></script><script>window.dataLayer=[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GA4}")</script>' if GA4 else ""
+GTAG="" # o Analytics carrega pelo site.js, só depois do aceite de cookies
 for p,f,t,d in PG:
     R="../"*p.count("/")
     if p: os.makedirs(p,exist_ok=True)

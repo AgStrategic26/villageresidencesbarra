@@ -17,3 +17,13 @@ m.innerHTML='Pronto! Sua apresentação está aqui e o WhatsApp do Felipe vai ab
 ev("generate_lead",{planta:d.planta,objetivo:d.objetivo,email_ok:ok});b.disabled=false;b.textContent="Receber a apresentação";
 if(!ios){var a=document.createElement("a");a.href=pdf;a.download="Apresentacao Village Residences.pdf";document.body.appendChild(a);a.click();a.remove()}
 setTimeout(function(){if(cel){location.href=zap}else if(!window.open(zap,"_blank")){location.href=zap}},ios?600:1000)})});
+
+(function(){if(PREVIA)return;var K="village-cookies",c=null;
+function ga(){if(window.gtag)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-59WRWGW5TZ";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","G-59WRWGW5TZ")}
+try{c=localStorage.getItem(K)}catch(e){}
+if(c==="sim"){ga();return}if(c==="nao")return;
+var d=document.createElement("div");d.className="cookies";d.setAttribute("role","dialog");d.setAttribute("aria-label","Aviso de cookies");
+d.innerHTML='<p><b>Usamos cookies</b> para medir as visitas a este site. Você pode aceitar ou recusar. <a href="'+RAIZ+'privacidade/">Privacidade</a></p><div><button class="bt" type="button">Aceitar</button><button class="bt v" type="button">Recusar</button></div>';
+document.body.appendChild(d);var b=d.querySelectorAll("button");
+function fim(v){try{localStorage.setItem(K,v)}catch(e){}d.remove()}
+b[0].onclick=function(){fim("sim");ga()};b[1].onclick=function(){fim("nao")}})();
